@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALVI - Кухни на заказ в Москве | Выезд дизайнера бесплатно</title>
+    <meta name="description" content="Кухни на заказ от 200 000₽. Выезд дизайнера с образцами бесплатно. Скидка 15% при оформлении.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: '#1a1a1a',
+                        secondary: '#666666',
+                        accent: '#d4af37',
+                        warm: '#fafafa',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', sans-serif; background-color: #fafafa; overflow-x: hidden; }
+        
+        /* Hero Background */
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        @media (max-width: 768px) { .hero-bg { background-attachment: scroll; } }
+        
+        /* Quiz Modal */
+        .quiz-modal { opacity: 0; visibility: hidden; transition: all 0.3s ease-in-out; }
+        .quiz-modal.active { opacity: 1; visibility: visible; }
+        .quiz-content { transform: translateY(-20px); transition: transform 0.3s ease-in-out; }
+        .quiz-modal.active .quiz-content { transform: translateY(0); }
+        .quiz-option { transition: all 0.2s ease; }
+        .quiz-option:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .quiz-option.selected { border-color: #d4af37; background-color: #fffbeb; }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        
+        /* Portfolio */
+        .portfolio-item { transition: all 0.3s ease; opacity: 1; transform: scale(1); }
+        .portfolio-item.hidden { display: none; }
+        .filter-btn { transition: all 0.3s ease; }
+        .filter-btn.active { background-color: #1a1a1a; color: white; border-color: #1a1a1a; }
+        
+        /* Modal Open */
+        body.modal-open { overflow: hidden; }
+    </style>
+</head>
+<body class="bg-warm text-primary">
+
+    <!-- ========== ШАПКА ========== -->
+    <header class="fixed w-full top-0 z-40 bg-white/95 backdrop-blur-sm shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl md:text-3xl font-bold tracking-tight">ALVI<span class="text-accent">.</span></a>
+                    <p class="text-xs text-secondary hidden md:block">Кухни на заказ</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:block text-right">
+                        <a href="tel:+70000000000" class="text-lg font-semibold hover:text-accent transition">+7 (000) 000-00-00</a>
+                        <p class="text-xs text-secondary">Ежедневно 10:00-22:00</p>
+                    </div>
+                    <button onclick="openQuiz()" class="btn-primary text-white px-4 md:px-6 py-2 md:py-3 rounded-lg text-sm md:text-base font-medium">
+                        <i class="fas fa-calculator mr-2"></i>Рассчитать стоимость
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== ГЛАВНЫЙ ЭКРАН ========== -->
+    <section class="hero-bg min-h-screen flex items-center pt-16 md:pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+            <div class="max-w-3xl">
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4 md:mb-6">
+                    Кухни на заказ в Москве<br><span class="text-accent">от производителя</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 mb-6 md:mb-8 leading-relaxed">
+                    Выезд дизайнера с образцами материалов.<br>
+                    Дизайн-проект за 30 минут. От <span class="font-semibold text-white">200 000 ₽</span>
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 md:mb-12">
+                    <div class="flex items-center space-x-3 bg-white/10 backdrop-blur-sm p-3 rounded-lg">
+                        <i class="fas fa-truck text-accent text-xl"></i>
+                        <span class="text-white text-sm md:text-base">Бесплатный замер</span>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-white/10 backdrop-blur-sm p-3 rounded-lg">
+                        <i class="fas fa-palette text-accent text-xl"></i>
+                        <span class="text-white text-sm md:text-base">3D-проект в подарок</span>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-white/10 backdrop-blur-sm p-3 rounded-lg">
+                        <i class="fas fa-shield-alt text-accent text-xl"></i>
+                        <span class="text-white text-sm md:text-base">Гарантия 5 лет</span>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openQuiz()" class="btn-primary text-white px-8 py-4 rounded-lg text-lg font-semibold text-center">
+                        <i class="fas fa-gift mr-2"></i>Получить скидку 15%
+                    </button>
+                    <a href="https://wa.me/70000000000" target="_blank" class="bg-white text-primary px-8 py-4 rounded-lg text-lg font-semibold text-center hover:bg-gray-100 transition flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2 text-green-600 text-xl"></i>Написать в WhatsApp
+                    </a>
+                </div>
+                <p class="text-gray-300 text-sm mt-4 md:mt-6">
+                    <i class="fas fa-check-circle text-accent mr-2"></i>Оставив заявку сейчас — зафиксируем скидку 15% на весь март
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ПОРТФОЛИО ========== -->
+    <section class="py-16 md:py-24 bg-warm" id="portfolio">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Наши работы</h2>
+                <p class="text-lg text-secondary max-w-2xl mx-auto">Реализованные проекты кухонь в Москве и Московской области</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterPortfolio('all')" class="filter-btn active px-6 py-3 rounded-lg border-2 border-primary bg-primary text-white font-medium">Все проекты</button>
+                <button onclick="filterPortfolio('modern')" class="filter-btn px-6 py-3 rounded-lg border-2 border-primary text-primary font-medium">Современные</button>
+                <button onclick="filterPortfolio('classic')" class="filter-btn px-6 py-3 rounded-lg border-2 border-primary text-primary font-medium">Классика</button>
+                <button onclick="filterPortfolio('loft')" class="filter-btn px-6 py-3 rounded-lg border-2 border-primary text-primary font-medium">Лофт</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+                
+                <div class="portfolio-item group relative overflow-hidden rounded-xl shadow-lg" data-category="modern">
+                    <img src="./images/kitchen-modern-1.jpg" alt="Современная кухня" class="w-full h-48 sm:h-56 md:h-64 lg:h-72 object-cover transition duration-500 group-hover:scale-110" onerror="this.style.background='#ddd'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-300">
+                        <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white">
+                            <h3 class="text-lg sm:text-xl font-bold mb-2">Современная белая</h3>
+                            <p class="text-xs sm:text-sm text-gray-200 mb-3">Угловая кухня с барной стойкой</p>
+                            <p class="text-yellow-500 font-semibold text-sm sm:text-base">от 280 000 ₽</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group relative overflow-hidden rounded-xl shadow-lg" data-category="classic">
+                    <img src="./images/kitchen-classic-1.jpg" alt="Классическая кухня" class="w-full h-48 sm:h-56 md:h-64 lg:h-72 object-cover transition duration-500 group-hover:scale-110" onerror="this.style.background='#d4af37'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-300">
+                        <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white">
+                            <h3 class="text-lg sm:text-xl font-bold mb-2">Классика с островом</h3>
+                            <p class="text-xs sm:text-sm text-gray-200 mb-3">Массив дерева, патина</p>
+                            <p class="text-yellow-500 font-semibold text-sm sm:text-base">от 520 000 ₽</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group relative overflow-hidden rounded-xl shadow-lg" data-category="loft">
+                    <img src="./images/kitchen-loft-1.jpg" alt="Лофт кухня" class="w-full h-48 sm:h-56 md:h-64 lg:h-72 object-cover transition duration-500 group-hover:scale-110" onerror="this.style.background='#666'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-300">
+                        <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white">
+                            <h3 class="text-lg sm:text-xl font-bold mb-2">Лофт индастриал</h3>
+                            <p class="text-xs sm:text-sm text-gray-200 mb-3">Бетон, металл, дерево</p>
+                            <p class="text-yellow-500 font-semibold text-sm sm:text-base">от 350 000 ₽</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group relative overflow-hidden rounded-xl shadow-lg" data-category="modern">
+                    <img src="./images/kitchen-modern-2.jpg" alt="Скандинавский стиль" class="w-full h-48 sm:h-56 md:h-64 lg:h-72 object-cover transition duration-500 group-hover:scale-110" onerror="this.style.background='#ddd'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-300">
+                        <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white">
+                            <h3 class="text-lg sm:text-xl font-bold mb-2">Скандинавский стиль</h3>
+                            <p class="text-xs sm:text-sm text-gray-200 mb-3">Деревянная столешница</p>
+                            <p class="text-yellow-500 font-semibold text-sm sm:text-base">от 320 000 ₽</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group relative overflow-hidden rounded-xl shadow-lg" data-category="classic">
+                    <img src="./images/kitchen-classic-2.jpg" alt="Неоклассика" class="w-full h-48 sm:h-56 md:h-64 lg:h-72 object-cover transition duration-500 group-hover:scale-110" onerror="this.style.background='#d4af37'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-300">
+                        <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white">
+                            <h3 class="text-lg sm:text-xl font-bold mb-2">Неоклассика</h3>
+                            <p class="text-xs sm:text-sm text-gray-200 mb-3">Эмаль, фрезеровка</p>
+                            <p class="text-yellow-500 font-semibold text-sm sm:text-base">от 450 000 ₽</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group relative overflow-hidden rounded-xl shadow-lg" data-category="loft">
+                    <img src="./images/kitchen-loft-2.jpg" alt="Премиум лофт" class="w-full h-48 sm:h-56 md:h-64 lg:h-72 object-cover transition duration-500 group-hover:scale-110" onerror="this.style.background='#666'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-300">
+                        <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white">
+                            <h3 class="text-lg sm:text-xl font-bold mb-2">Премиум лофт</h3>
+                            <p class="text-xs sm:text-sm text-gray-200 mb-3">Мраморная столешница</p>
+                            <p class="text-yellow-500 font-semibold text-sm sm:text-base">от 580 000 ₽</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-12">
+                <button onclick="openQuiz()" class="btn-primary text-white px-8 py-4 rounded-lg text-lg font-semibold">
+                    <i class="fas fa-calculator mr-2"></i>Рассчитать стоимость вашей кухни
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== КАК МЫ РАБОТАЕМ ========== -->
+    <section class="py-16 md:py-24 bg-white" id="process">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Как мы работаем</h2>
+                <p class="text-lg text-secondary max-w-2xl mx-auto">Простой и прозрачный процесс от заявки до установки</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold">1</div>
+                    <h3 class="text-xl font-semibold mb-2">Заявка или звонок</h3>
+                    <p class="text-secondary text-sm">Оставьте заявку на сайте или позвоните нам. Менеджер ответит на вопросы и согласует удобное время</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold">2</div>
+                    <h3 class="text-xl font-semibold mb-2">Выезд дизайнера</h3>
+                    <p class="text-secondary text-sm">Дизайнер приедет к вам с образцами материалов, сделает замер и создаст 3D-проект на месте</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold">3</div>
+                    <h3 class="text-xl font-semibold mb-2">Договор и предоплата</h3>
+                    <p class="text-secondary text-sm">Подписываем договор. Возможна онлайн-оплата картой или наличными</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold">4</div>
+                    <h3 class="text-xl font-semibold mb-2">Изготовление и монтаж</h3>
+                    <p class="text-secondary text-sm">Изготавливаем кухню, доставляем и устанавливаем. Вы принимаете готовую работу</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ПРЕИМУЩЕСТВА ========== -->
+    <section class="py-16 md:py-24 bg-warm" id="advantages">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Почему выбирают ALVI</h2>
+                <p class="text-lg text-secondary max-w-2xl mx-auto">Наши преимущества перед другими компаниями</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-car text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Выезд с образцами</h3>
+                    <p class="text-secondary text-sm">Не нужно ехать в салон — дизайнер привезёт все образцы материалов к вам домой</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-laptop text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Проект на месте</h3>
+                    <p class="text-secondary text-sm">Создадим 3D-проект кухни прямо у вас дома за 30 минут с учётом всех нюансов</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-wallet text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Гибкий бюджет</h3>
+                    <p class="text-secondary text-sm">Работаем с проектами от 200 000 ₽ до премиум-сегмента. Подберём под ваш бюджет</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-file-contract text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Официальный договор</h3>
+                    <p class="text-secondary text-sm">Работаем по договору с фиксацией цены, сроков и всех условий</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Гарантия 5 лет</h3>
+                    <p class="text-secondary text-sm">Даём гарантию на все изделия и монтажные работы. Постгарантийное обслуживание</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-credit-card text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Удобная оплата</h3>
+                    <p class="text-secondary text-sm">Принимаем оплату картой онлайн, наличными или в рассрочку</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== КВИЗ (МОДАЛЬНОЕ ОКНО) ========== -->
+    <div id="quizModal" class="quiz-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="quiz-content bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white border-b border-gray-100 p-4 md:p-6 flex justify-between items-center rounded-t-2xl">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-bold text-primary">Рассчитайте стоимость кухни</h2>
+                    <p class="text-sm text-secondary mt-1">Ответьте на 3 вопроса и получите скидку 15%</p>
+                </div>
+                <button onclick="closeQuiz()" class="text-gray-400 hover:text-primary transition text-2xl"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-4 md:p-6">
+                <div class="mb-6">
+                    <div class="flex justify-between text-sm text-secondary mb-2">
+                        <span>Вопрос <span id="currentStep">1</span> из 4</span>
+                        <span id="progressPercent">25%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="progressBar" class="bg-accent h-2 rounded-full transition-all duration-300" style="width: 25%"></div>
+                    </div>
+                </div>
+
+                <!-- Вопрос 1 -->
+                <div id="step1" class="quiz-step">
+                    <h3 class="text-lg font-semibold mb-4">Какая форма кухни вам нужна?</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="selectOption(1, 'direct')" class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-center"><i class="fas fa-minus text-3xl text-primary mb-2 block"></i><span class="font-medium">Прямая</span></button>
+                        <button onclick="selectOption(1, 'corner')" class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-center"><i class="fas fa-angle-right text-3xl text-primary mb-2 block"></i><span class="font-medium">Угловая</span></button>
+                        <button onclick="selectOption(1, 'pshape')" class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-center"><i class="fas fa-th text-3xl text-primary mb-2 block"></i><span class="font-medium">П-образная</span></button>
+                        <button onclick="selectOption(1, 'island')" class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-center"><i class="fas fa-square text-3xl text-primary mb-2 block"></i><span class="font-medium">С островом</span></button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 2 -->
+                <div id="step2" class="quiz-step hidden">
+                    <h3 class="text-lg font-semibold mb-4">Выберите материал фасада</h3>
+                    <div class="space-y-2">
+                        <button onclick="selectOption(2, 'mdf')" class="quiz-option w-full border-2 border-gray-200 rounded-xl p-4 text-left flex justify-between items-center"><span class="font-medium">МДФ</span><i class="fas fa-chevron-right text-gray-400"></i></button>
+                        <button onclick="selectOption(2, 'plastic')" class="quiz-option w-full border-2 border-gray-200 rounded-xl p-4 text-left flex justify-between items-center"><span class="font-medium">Пластик</span><i class="fas fa-chevron-right text-gray-400"></i></button>
+                        <button onclick="selectOption(2, 'enamel')" class="quiz-option w-full border-2 border-gray-200 rounded-xl p-4 text-left flex justify-between items-center"><span class="font-medium">Эмаль</span><i class="fas fa-chevron-right text-gray-400"></i></button>
+                        <button onclick="selectOption(2, 'massive')" class="quiz-option w-full border-2 border-gray-200 rounded-xl p-4 text-left flex justify-between items-center"><span class="font-medium">Массив дерева</span><i class="fas fa-chevron-right text-gray-400"></i></button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 3 -->
+                <div id="step3" class="quiz-step hidden">
+                    <h3 class="text-lg font-semibold mb-4">Какой стиль вам ближе?</h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(3, 'modern')" class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-center"><span class="font-medium text-lg">Современный</span><p class="text-sm text-secondary mt-1">Минимализм, хай-тек, скандинавский</p></button>
+                        <button onclick="selectOption(3, 'classic')" class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-center"><span class="font-medium text-lg">Классика</span><p class="text-sm text-secondary mt-1">Неоклассика, модерн</p></button>
+                        <button onclick="selectOption(3, 'loft')" class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-center"><span class="font-medium text-lg">Лофт</span><p class="text-sm text-secondary mt-1">Индастриал, минимализм</p></button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 4: Форма -->
+                <div id="step4" class="quiz-step hidden">
+                    <div class="text-center mb-6">
+                        <div class="inline-block bg-yellow-100 border-2 border-accent rounded-xl p-4 mb-4">
+                            <i class="fas fa-gift text-3xl text-accent mb-2"></i>
+                            <h3 class="text-lg font-bold text-primary">Ваша скидка 15% зафиксирована!</h3>
+                            <p class="text-sm text-secondary mt-2">Оставьте контакты — дизайнер свяжется с вами сегодня</p>
+                        </div>
+                    </div>
+                    <form id="quizForm" onsubmit="submitQuiz(event)">
+                        <div class="space-y-4">
+                            <input type="text" id="userName" placeholder="Ваше имя" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-accent focus:outline-none transition">
+                            <input type="tel" id="userPhone" placeholder="+7 (___) ___-__-__" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-accent focus:outline-none transition">
+                            <div class="bg-warm border border-gray-200 rounded-xl p-4">
+                                <p class="text-sm text-primary"><i class="fas fa-check-circle text-green-600 mr-2"></i><strong>Выезд дизайнера с образцами — бесплатно</strong></p>
+                                <p class="text-xs text-secondary mt-2">При оформлении договора в течение месяца вы получите скидку 15% на всю кухню</p>
+                            </div>
+                            <button type="submit" class="w-full btn-primary text-white py-4 rounded-xl text-lg font-semibold">Получить расчет и скидку 15%</button>
+                            <p class="text-xs text-center text-gray-400">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ФУТЕР ========== -->
+    <footer class="bg-primary text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">ALVI<span class="text-accent">.</span></h3>
+                    <p class="text-gray-400 text-sm">Кухни на заказ в Москве и Московской области</p>
+                    <p class="text-gray-400 text-sm mt-2">Средний чек: от 200 000 ₽</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Контакты</h4>
+                    <p class="text-gray-400 text-sm">+7 (000) 000-00-00</p>
+                    <p class="text-gray-400 text-sm">Ежедневно 10:00-22:00</p>
+                    <p class="text-gray-400 text-sm mt-2">г. Москва, [адрес офиса]</p>
+                    <p class="text-gray-500 text-xs mt-1">Выезд дизайнера по Москве и МО</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Соцсети</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/70000000000" target="_blank" class="text-gray-400 hover:text-white transition"><i class="fab fa-whatsapp text-2xl"></i></a>
+                        <a href="https://t.me/yourusername" target="_blank" class="text-gray-400 hover:text-white transition"><i class="fab fa-telegram text-2xl"></i></a>
+                        <a href="https://vk.com/yourpage" target="_blank" class="text-gray-400 hover:text-white transition"><i class="fab fa-vk text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2026 ALVI. Все права защищены.</p>
+                <p class="text-gray-500 text-xs mt-2">ИНН 0000000000 | ОГРН 0000000000000</p>
+                <p class="text-gray-500 text-xs mt-1">
+                    <a href="#" class="hover:text-gray-300">Политика конфиденциальности</a> | 
+                    <a href="#" class="hover:text-gray-300">Пользовательское соглашение</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== СКРИПТЫ ========== -->
+    <script>
+        let quizData = { form: '', material: '', style: '' };
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function openQuiz() {
+            document.getElementById('quizModal').classList.add('active');
+            document.body.classList.add('modal-open');
+            currentStep = 1;
+            showStep(currentStep);
+        }
+
+        function closeQuiz() {
+            document.getElementById('quizModal').classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.quiz-step').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`step${step}`).classList.remove('hidden');
+            const progress = (step / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('currentStep').textContent = step;
+            document.getElementById('progressPercent').textContent = Math.round(progress) + '%';
+        }
+
+        function selectOption(step, value) {
+            const currentStepEl = document.getElementById(`step${step}`);
+            currentStepEl.querySelectorAll('.quiz-option').forEach(btn => btn.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            if (step === 1) quizData.form = value;
+            if (step === 2) quizData.material = value;
+            if (step === 3) quizData.style = value;
+            setTimeout(() => { if (step < totalSteps) { currentStep = step + 1; showStep(currentStep); } }, 300);
+        }
+
+        function submitQuiz(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value;
+            const phone = document.getElementById('userPhone').value;
+            alert(`Спасибо, ${name}!\n\nВаша заявка принята.\nСкидка 15% зафиксирована.\nДизайнер свяжется с вами по номеру ${phone} в ближайшее время.`);
+            closeQuiz();
+            document.getElementById('quizForm').reset();
+            quizData = { form: '', material: '', style: '' };
+        }
+
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick').includes(category)) btn.classList.add('active');
+            });
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.classList.remove('hidden');
+                    setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.8)';
+                    setTimeout(() => { item.classList.add('hidden'); }, 300);
+                }
+            });
+        }
+
+        // Автооткрытие квиза через 10 секунд
+        setTimeout(() => { if (!sessionStorage.getItem('quizShown')) { openQuiz(); sessionStorage.setItem('quizShown', 'true'); } }, 10000);
+    </script>
+
+</body>
+</html>
